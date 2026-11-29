@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1b2d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Packing Pal">
+<meta name="description" content="Mark and Emma's talking packing lists.">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Packing Pal</title>
+<link rel="stylesheet" href="styles.css?v=202611292151">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <button class="brand" data-go="home" aria-label="Home">
+      <span class="orb sm" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="brand-t">Packing Pal</span>
+    </button>
+    <span id="badge" class="badge">Local</span>
+    <button class="icon-btn" data-go="settings" aria-label="Settings">⚙︎</button>
+  </header>
+  <main id="view"></main>
+</div>
+
+<!-- Guided "Let's pack" mode -->
+<section id="guide" hidden aria-live="polite">
+  <div class="g-top">
+    <button class="g-close" data-g="close" aria-label="Close">✕</button>
+    <div class="g-title" id="g-title"></div>
+    <button class="g-mic" id="g-mic" data-g="mic" aria-label="Microphone">🎙️</button>
+  </div>
+  <div class="g-stage">
+    <div class="orb lg" id="g-orb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="g-status" id="g-status">Ready</div>
+    <p class="g-caption" id="g-caption"></p>
+  </div>
+  <div class="g-card" id="g-card">
+    <div class="g-count" id="g-count"></div>
+    <div class="g-item" id="g-item"></div>
+    <div class="g-from" id="g-from"></div>
+    <div class="g-bar"><span id="g-bar"></span></div>
+  </div>
+  <div class="g-btns" id="g-btns">
+    <button class="gb gback" data-g="back">↩︎<span>Back</span></button>
+    <button class="gb skip" data-g="skip">⤼<span>Skip</span></button>
+    <button class="gb got" data-g="got">✓<span>Got it</span></button>
+    <button class="gb small" data-g="later">Later</button>
+    <button class="gb small" data-g="repeat">Repeat</button>
+    <button class="gb small" data-g="left">What's left?</button>
+    <button class="gb small" data-g="add">＋ Add</button>
+  </div>
+  <div class="g-done" id="g-done" hidden>
+    <div class="tick-big">✓</div>
+    <p id="g-done-t">All packed</p>
+    <button class="btn primary big" data-g="close">Done</button>
+  </div>
+  <p class="g-help" id="g-help">Say “got it”, “skip”, “next”, “go back”, “add …” or “what's left?”</p>
+</section>
+
+<div id="sheet" hidden></div>
+<div id="setup" hidden></div>
+<div id="toasts"></div>
+
+<script src="config.js?v=202611292151"></script>
+<script src="phrases.js?v=202611292151"></script>
+<script src="library.js?v=202611292151"></script>
+<script src="voice/index.js?v=202611292151"></script>
+<script src="sync.js?v=202611292151"></script>
+<script src="voice.js?v=202611292151"></script>
+<script src="app.js?v=202611292151"></script>
+<script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='127.0.0.1'))navigator.serviceWorker.register('sw.js?v=202611292151');window.PP_VER='202611292151';</script>
+</body>
+</html>
